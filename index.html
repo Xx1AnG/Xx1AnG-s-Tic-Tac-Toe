@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>井字棋竞技场</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel" aria-label="井字棋游戏">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Tic Tac Toe</p>
+            <h1>井字棋竞技场</h1>
+          </div>
+          <div class="toolbar" aria-label="局面操作">
+            <button class="icon-button" id="newRoundButton" type="button" title="新开一局" aria-label="新开一局">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                <path d="M21 3v6h-6"></path>
+              </svg>
+            </button>
+            <button class="icon-button" id="resetButton" type="button" title="清空比分" aria-label="清空比分">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18"></path>
+                <path d="M8 6V4h8v2"></path>
+                <path d="M6 6l1 14h10l1-14"></path>
+                <path d="M10 11v5"></path>
+                <path d="M14 11v5"></path>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="controls-grid">
+          <fieldset class="control-group">
+            <legend>模式</legend>
+            <div class="segmented" role="radiogroup" aria-label="游戏模式">
+              <button class="segment active" type="button" role="radio" aria-checked="true" data-mode="ai">AI 对战</button>
+              <button class="segment" type="button" role="radio" aria-checked="false" data-mode="local">双人同屏</button>
+            </div>
+          </fieldset>
+          <fieldset class="control-group" id="difficultyControl">
+            <legend>难度</legend>
+            <div class="segmented" role="radiogroup" aria-label="AI 难度">
+              <button class="segment" type="button" role="radio" aria-checked="false" data-difficulty="easy">轻松</button>
+              <button class="segment active" type="button" role="radio" aria-checked="true" data-difficulty="medium">标准</button>
+              <button class="segment" type="button" role="radio" aria-checked="false" data-difficulty="impossible">无懈可击</button>
+            </div>
+          </fieldset>
+          <fieldset class="control-group" id="markControl">
+            <legend>执子</legend>
+            <div class="segmented" role="radiogroup" aria-label="玩家执子">
+              <button class="segment active" type="button" role="radio" aria-checked="true" data-mark="X">X</button>
+              <button class="segment" type="button" role="radio" aria-checked="false" data-mark="O">O</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="status-row">
+          <div>
+            <span class="status-label">局面</span>
+            <p id="statusText" aria-live="polite">你的回合 X</p>
+          </div>
+          <div class="round-pill" id="roundText">第 1 局</div>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board" id="board" role="grid" aria-label="井字棋棋盘">
+            <button class="cell" type="button" role="gridcell" data-index="0" aria-label="第 1 格，空"></button>
+            <button class="cell" type="button" role="gridcell" data-index="1" aria-label="第 2 格，空"></button>
+            <button class="cell" type="button" role="gridcell" data-index="2" aria-label="第 3 格，空"></button>
+            <button class="cell" type="button" role="gridcell" data-index="3" aria-label="第 4 格，空"></button>
+            <button class="cell" type="button" role="gridcell" data-index="4" aria-label="第 5 格，空"></button>
+            <button class="cell" type="button" role="gridcell" data-index="5" aria-label="第 6 格，空"></button>
+            <button class="cell" type="button" role="gridcell" data-index="6" aria-label="第 7 格，空"></button>
+            <button class="cell" type="button" role="gridcell" data-index="7" aria-label="第 8 格，空"></button>
+            <button class="cell" type="button" role="gridcell" data-index="8" aria-label="第 9 格，空"></button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="比分和记录">
+        <section class="scoreboard">
+          <div class="score-card score-x">
+            <span>X</span>
+            <strong id="scoreX">0</strong>
+          </div>
+          <div class="score-card score-draw">
+            <span>平局</span>
+            <strong id="scoreDraw">0</strong>
+          </div>
+          <div class="score-card score-o">
+            <span>O</span>
+            <strong id="scoreO">0</strong>
+          </div>
+        </section>
+
+        <section class="insight-panel">
+          <h2>节奏</h2>
+          <dl>
+            <div>
+              <dt>先手</dt>
+              <dd>X</dd>
+            </div>
+            <div>
+              <dt>当前</dt>
+              <dd id="currentMark">X</dd>
+            </div>
+            <div>
+              <dt>步数</dt>
+              <dd id="moveCount">0</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="history-panel">
+          <h2>记录</h2>
+          <ol id="moveHistory" aria-live="polite"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <script src="src/engine.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>

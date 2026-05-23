@@ -1,0 +1,15 @@
+{
+  "name": "tic-tac-toe-arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A polished browser tic-tac-toe game with local play, AI levels, scores, and keyboard controls.",
+  "scripts": {
+    "test": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1"
+  },
+  "keywords": [
+    "tic-tac-toe",
+    "game",
+    "browser"
+  ],
+  "license": "UNLICENSED"
+}
